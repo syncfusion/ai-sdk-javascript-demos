@@ -1,3 +1,0 @@
-/**
- * AI SDK Javascript sample
- */
