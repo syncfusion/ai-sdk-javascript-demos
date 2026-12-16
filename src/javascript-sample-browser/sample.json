@@ -1,0 +1,17 @@
+{
+    "name": "AI SDK",
+    "directory": "javascript-sample-browser",
+    "category": "Smart AI Solutions",
+    "ftName": "javascript-sample-browser",
+    "samples": [
+        {
+            "url": "default",
+            "name": "AI SDK",
+            "category": "AI SDK",
+            "ftName": "javascript-sample-browser",
+            "api": {
+            },
+            "description": "AI SDK for JavaScript provides unified packages to build AI-powered applications with support for models, agents, tools, memory, and structured interactions."
+        }
+    ]
+}
