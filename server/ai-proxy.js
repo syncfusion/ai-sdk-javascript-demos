@@ -15,6 +15,18 @@ function createProvider(mod, name, descriptor) {
   if (!Provider) throw new Error(`Unknown provider kind '${String(kind)}'.`);
   return new Provider({ name, ...options });
 }
+/** An Azure AI Foundry resource serves the Anthropic API under /anthropic; the SDK adds /v1/messages. */
+function anthropicEndpoint(raw) {
+  if (!raw) return undefined;
+  const u = new URL(raw);
+  return u.hostname.endsWith('.services.ai.azure.com') && u.pathname.replace(/\/+$/, '') === '' ? `${u.origin}/anthropic` : raw;
+}
+
+/** The SDK adds /models/{model}:generateContent, so a base that already ends in /models is trimmed back to /v1beta. */
+function geminiEndpoint(raw) {
+  return raw ? raw.replace(/\/+$/, '').replace(/\/models$/i, '') : undefined;
+}
+
 /** Providers whose credentials are present in the environment. */
 function providerEntries() {
   const out = [];
@@ -42,14 +54,14 @@ function providerEntries() {
     const model = env('ANTHROPIC_MODEL') ?? 'claude-sonnet-5-5';
     out.push({
       info: { id: 'anthropic', name: model, description: 'Anthropic' },
-      descriptor: { kind: 'anthropic', apiKey: env('ANTHROPIC_API_KEY'), modelId: model }
+      descriptor: { kind: 'anthropic', apiKey: env('ANTHROPIC_API_KEY'), modelId: model, endpoint: anthropicEndpoint(env('ANTHROPIC_ENDPOINT')) }
     });
   }
   if (env('GEMINI_API_KEY')) {
     const model = env('GEMINI_MODEL') ?? 'gemini-3.8-flash';
     out.push({
       info: { id: 'gemini', name: model, description: 'Google Gemini' },
-      descriptor: { kind: 'gemini', apiKey: env('GEMINI_API_KEY'), modelId: model }
+      descriptor: { kind: 'gemini', apiKey: env('GEMINI_API_KEY'), modelId: model, endpoint: geminiEndpoint(env('GEMINI_ENDPOINT')) }
     });
   }
   if (env('BEDROCK_ACCESS_KEY_ID') && env('BEDROCK_SECRET_ACCESS_KEY')) {
@@ -384,7 +396,7 @@ export function aiProxy(sdkRoot) {
       const rejectsTemperature = (error) =>
         request.temperature !== undefined &&
         /temperature/i.test(String(error instanceof Error ? error.message : error)) &&
-        /unsupported|not support/i.test(String(error instanceof Error ? error.message : error));
+        /unsupported|not support|deprecated/i.test(String(error instanceof Error ? error.message : error));
       const dropTemperature = () => {
         const { temperature: _dropped, ...rest } = request;
         request = rest;
