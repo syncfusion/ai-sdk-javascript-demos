@@ -1,0 +1,38 @@
+{
+  "name": "ai-sdk-javascript-demos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Syncfusion AI SDK samples for JavaScript",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "vite": "^7.0.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  },
+  "dependencies": {
+    "@noble/hashes": "^1.8.0",
+    "@syncfusion/ai-contract": "*",
+    "@syncfusion/ai-core": "*",
+    "@syncfusion/ai-diagnostics": "*",
+    "@syncfusion/ai-governance": "*",
+    "@syncfusion/ai-providers": "*",
+    "@syncfusion/ej2-barcode-generator": "*",
+    "@syncfusion/ej2-base": "*",
+    "@syncfusion/ej2-buttons": "*",
+    "@syncfusion/ej2-charts": "*",
+    "@syncfusion/ej2-dropdowns": "*",
+    "@syncfusion/ej2-inputs": "*",
+    "@syncfusion/ej2-interactive-chat": "*",
+    "@syncfusion/ej2-material3-theme": "*",
+    "@syncfusion/ej2-navigations": "*",
+    "@syncfusion/ej2-popups": "*",
+    "@syncfusion/ej2-splitbuttons": "*"
+  }
+}
