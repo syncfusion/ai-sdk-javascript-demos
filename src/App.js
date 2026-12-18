@@ -7,7 +7,7 @@ import { createElement } from './dom';
 import { isTab, normalizeTab, replaceRoute, startRouter } from './router';
 import { findSample } from './samples';
 import { ONLINE_DEMO, refreshConnection } from './sdk/model-mode';
-const TITLE = 'Syncfusion AI SDK Sample Browser';
+const TITLE = 'Syncfusion AI SDK JavaScript Samples';
 const TAB_TITLES = {
   app: 'App',
   demo: 'Demo',

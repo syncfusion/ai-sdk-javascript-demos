@@ -49,9 +49,9 @@ export function createHeader() {
   const element = createElement('header', { className: 'app-header' });
   const brand = createElement('a', {
     className: 'app-header__brand',
-    attrs: { href: '#/', 'aria-label': 'Syncfusion AI SDK Sample Browser, home' }
+    attrs: { href: '#/', 'aria-label': 'Syncfusion AI SDK JavaScript Samples, home' }
   });
-  brand.append(logo(), createElement('span', { className: 'app-header__product', text: 'AI SDK Sample Browser' }));
+  brand.append(logo(), createElement('span', { className: 'app-header__product', text: 'AI SDK JavaScript Samples' }));
   /* ----- Theme menu: a Syncfusion DropDownButton ----- */
   const themeButton = createElement('button', { attrs: { type: 'button', 'aria-label': 'Theme', title: 'Theme' } });
   const themeItems = () =>
