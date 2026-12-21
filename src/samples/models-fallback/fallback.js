@@ -3,7 +3,7 @@ import { SfRunner } from '@syncfusion/ai-core';
 import { RouteInProcessEngine } from '@syncfusion/ai-core/router';
 import { PROVIDER_KINDS, liveModel, withOptions } from '../../sdk/model-mode';
 /** The request every test sends. It is fixed text, not a chat box. Plain words, so anyone can judge the answer. */
-export const PROMPT = 'Explain cloud computing in simple terms.';
+export const PROMPT = 'Draft a polite reply to a customer whose order arrived late, and offer a refund or a replacement.';
 /** Attempts per model call, the first included. 1 means no retry. Bounded: there is no unbounded retry. */
 export const RETRY = { maxAttempts: 1, initialDelayMs: 450, maxDelayMs: 2000, jitter: 'none' };
 /** The longest one model call may take before the runner treats it as failed. */
