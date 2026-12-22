@@ -1,7 +1,7 @@
 import { Button } from '@syncfusion/ej2-buttons';
 import { DropDownButton } from '@syncfusion/ej2-splitbuttons';
 import { createElement } from '../dom';
-import { getConnection, isProxyReachable, onConnectionChange } from '../sdk/model-mode';
+import { getConnection, isProxyReachable, onConnectionChange, ONLINE_DEMO } from '../sdk/model-mode';
 import { onThemeChange, setTheme, themeChoice } from '../theme';
 import { openAiSettings } from './ai-settings';
 import { icon } from './icons';
@@ -84,9 +84,19 @@ export function createHeader() {
   const provider = new Button({ cssClass: 'e-primary app-header__provider', enableHtmlSanitizer: false });
   provider.appendTo(providerEl);
   providerEl.addEventListener('click', () => void openAiSettings());
+  // Online the provider is fixed: the header shows the connection status only, no button.
+  const statusEl = createElement('span', { className: 'app-header__chip is-live', attrs: { role: 'status' } });
   const paintProvider = () => {
     const c = getConnection();
     const reachable = isProxyReachable();
+    const online = ONLINE_DEMO;
+    providerEl.style.display = online ? 'none' : '';
+    statusEl.style.display = online ? '' : 'none';
+    if (online) {
+      statusEl.classList.toggle('is-live', c.connected);
+      statusEl.replaceChildren(...(c.connected ? [icon('check', 16), `${c.provider} connected`] : [reachable ? 'Connecting…' : 'AI service unavailable']));
+      return;
+    }
     provider.disabled = !reachable;
     providerEl.title = reachable ? '' : 'Run the sample locally with npm run dev to connect a provider.';
     providerEl.classList.toggle('is-connected', c.connected);
@@ -97,7 +107,7 @@ export function createHeader() {
       ? html(icon('check', 16), createElement('span', { text: `${c.provider} connected` }), icon('expand_more', 16))
       : html(icon('plug', 18), createElement('span', { text: 'Connect AI provider' }));
   };
-  element.append(brand, themeButton, providerEl);
+  element.append(brand, themeButton, providerEl, statusEl);
   paintTheme();
   paintProvider();
   const offTheme = onThemeChange(paintTheme);
