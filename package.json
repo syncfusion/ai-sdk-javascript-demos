@@ -8,14 +8,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "hide-license": "gulp hide-license",
-    "hide-js-license": "gulp --gulpfile gulpfile.cjs --cwd dist hide-js-license",
-    "predev": "npm run hide-license",
-    "prebuild": "npm run hide-license",
-    "postbuild": "npm run hide-js-license"
   },
   "devDependencies": {
-    "gulp": "^5.0.0",
     "esbuild": "^0.28.2",
     "vite": "^7.0.0"
   },
