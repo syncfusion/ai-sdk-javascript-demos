@@ -42,4 +42,6 @@ The app is plain ES modules bundled by Vite. `server/ai-proxy.js` is a Vite plug
 
 ## License
 
+`npm run dev` and `npm run build` run the Gulp `hide-license` task (copied from `ej-showcase-helper`) to hide the Syncfusion license banner, and `build` also runs `hide-js-license` on `dist/index.html`.
+
 The samples require a valid Syncfusion license. See the [Syncfusion license](https://www.syncfusion.com/sales/products) for details.
